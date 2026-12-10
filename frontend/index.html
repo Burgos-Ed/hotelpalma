@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Palma — Logística y Mantenimiento</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/extra.css">
+<script>
+  // URL del backend. Cámbiala según dónde corra la API.
+  window.API_BASE = "http://localhost:8000/api";
+</script>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="login">
+  <div class="login-card">
+    <div class="brand"><div class="bell">🔔</div><h1>Hotel <span>Palma</span></h1></div>
+    <p class="login-sub">Sistema Automatizado de Logística y Mantenimiento Hotelero</p>
+    <label class="fld" for="email">Correo</label>
+    <input id="email" type="email" placeholder="usuario@hotelpalma.co" autocomplete="username">
+    <label class="fld" for="pass">Contraseña</label>
+    <input id="pass" type="password" placeholder="••••••••" autocomplete="current-password">
+    <button class="btn" id="loginBtn">Iniciar sesión</button>
+    <div class="login-err" id="loginErr"></div>
+    <div class="demo">
+      <p>Cuentas de demostración</p>
+      <div class="demo-row">
+        <button class="chip" data-demo="admin"><b>Administrador</b>Gestión global</button>
+        <button class="chip" data-demo="super"><b>Supervisor</b>Valida y asigna</button>
+        <button class="chip" data-demo="oper"><b>Operativo</b>Ejecuta labores</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app">
+  <div class="layout">
+    <aside id="aside">
+      <div class="side-brand"><div class="bell">🔔</div><h2>Hotel <span>Palma</span></h2></div>
+      <div class="nav-label">Menú</div>
+      <div id="navWrap"></div>
+      <div class="side-foot">
+        <div class="who">
+          <div class="av" id="meAv">··</div>
+          <div><b id="meName"></b><small id="meRole"></small></div>
+        </div>
+        <button class="logout" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main>
+      <div class="topbar">
+        <h1 id="viewTitle">Dashboard</h1>
+      </div>
+      <div id="views"></div>
+    </main>
+  </div>
+</div>
+
+<!-- Módulos JS en capas: core -> api -> services -> views -->
+<script type="module" src="js/core/app.js"></script>
+</body>
+</html>

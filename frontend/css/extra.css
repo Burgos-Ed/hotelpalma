@@ -1,0 +1,405 @@
+/* ============================================================
+   ESTILOS NUEVOS — Hotel Palma (v2)
+   Filtros, notificaciones, asignación automática, validación,
+   estados de habitación y animación de login.
+   PEGAR AL FINAL de styles.css.
+   ============================================================ */
+
+/* --- Selects de la barra de filtros --- */
+.filterbar .filter-select {
+  background: var(--bg-2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 9px 34px 9px 13px; font-size: 13.5px; font-family: inherit;
+  outline: none; cursor: pointer; min-width: 170px;
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3c4' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat; background-position: right 12px center;
+  transition: border-color .15s ease;
+}
+.filterbar .filter-select:hover { border-color: var(--ink-faint); }
+.filterbar .filter-select:focus { border-color: var(--brass); }
+.filterbar .filter-select option { background: var(--panel); color: var(--ink); }
+
+/* Filtros por fecha */
+.filter-date {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; color: var(--ink-dim);
+}
+.filter-date input[type="date"] {
+  background: var(--bg-2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 9px;
+  padding: 8px 10px; font-size: 13px; font-family: inherit; outline: none;
+  color-scheme: dark;
+}
+.filter-date input[type="date"]:focus { border-color: var(--brass); }
+
+/* Botón limpiar filtros */
+.filter-clear {
+  background: transparent; color: var(--ink-dim);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 9px 14px; font-size: 13px; font-family: inherit; cursor: pointer;
+  transition: all .15s ease;
+}
+.filter-clear:hover { border-color: var(--rose); color: var(--rose); }
+
+/* --- Select dentro de celda (cambiar estado) --- */
+.cell-select {
+  background: var(--bg-2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 26px 6px 10px; font-size: 12px; font-family: inherit;
+  outline: none; cursor: pointer;
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394a3c4' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+.cell-select:focus { border-color: var(--brass); }
+.cell-select option { background: var(--panel); color: var(--ink); }
+
+.badge-estado {
+  display: inline-block; padding: 4px 11px; border-radius: 20px;
+  background: var(--bg-2); border: 1px solid var(--line);
+  color: var(--ink-dim); font-size: 12.5px;
+}
+
+/* Columna de fecha más angosta y tenue */
+.fecha-col { font-size: 12px; color: var(--ink-dim); white-space: nowrap; }
+.acciones-col { white-space: nowrap; }
+
+/* --- Botones de aprobar / rechazar --- */
+.ok-btn, .no-btn {
+  border: none; border-radius: 8px; padding: 5px 10px;
+  font-size: 12px; font-family: inherit; cursor: pointer; margin-left: 4px;
+  transition: filter .15s ease;
+}
+.ok-btn { background: rgba(95,208,168,.16); color: var(--mint); border: 1px solid rgba(95,208,168,.35); }
+.no-btn { background: rgba(239,110,125,.14); color: var(--rose); border: 1px solid rgba(239,110,125,.35); }
+.ok-btn:hover, .no-btn:hover { filter: brightness(1.15); }
+
+/* --- Filas de formulario en 2 columnas --- */
+.form-row { display: flex; gap: 12px; }
+.form-row > div { flex: 1; }
+.mini-lbl { display: block; font-size: 11px; color: var(--ink-dim); margin-bottom: 4px; }
+
+/* --- Caja de asignación automática --- */
+.asignacion-box {
+  margin-top: 16px; padding: 12px; border-radius: 12px;
+  background: var(--bg-2); border: 1px solid var(--line);
+}
+.sugerir-btn {
+  width: 100%; background: linear-gradient(150deg, var(--brass), var(--brass-2));
+  color: #241803; border: none; border-radius: 10px;
+  padding: 10px 12px; font-size: 13px; font-weight: 700;
+  font-family: inherit; cursor: pointer; transition: filter .15s ease;
+}
+.sugerir-btn:hover { filter: brightness(1.06); }
+
+/* --- Lista de checkboxes (asignar personal) --- */
+.check-list {
+  max-height: 190px; overflow-y: auto;
+  border: 1px solid var(--line); border-radius: 10px; padding: 6px;
+  background: var(--panel);
+}
+.check-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 8px; cursor: pointer;
+  font-size: 13.5px; color: var(--ink); transition: background .12s ease;
+}
+.check-row:hover { background: var(--panel-2); }
+.check-row input[type="checkbox"] {
+  width: 17px; height: 17px; accent-color: var(--brass);
+  cursor: pointer; flex-shrink: 0;
+}
+.cand-meta { font-size: 11.5px; color: var(--ink-faint); margin-left: 4px; }
+.cand-ok { color: var(--mint); font-weight: 700; }
+
+/* --- Botón guardar variante peligro --- */
+.m-save.danger { background: linear-gradient(150deg, #ef6e7d, #c84a59); color: #fff; }
+.m-save.danger:hover { filter: brightness(1.05); }
+
+/* textarea del modal */
+.modal textarea {
+  width: 100%; background: var(--bg-2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; font-size: 13.5px; font-family: inherit;
+  outline: none; resize: vertical; box-sizing: border-box;
+}
+.modal textarea:focus { border-color: var(--brass); }
+
+/* datetime-local y number del modal con esquema oscuro */
+.modal input[type="datetime-local"], .modal input[type="number"], .modal input[type="date"] {
+  color-scheme: dark;
+}
+
+/* --- Estado de habitación: no disponible --- */
+.r-blocked {
+  background: rgba(148,163,196,.12); color: var(--ink-dim);
+  border-color: rgba(148,163,196,.3);
+}
+
+/* ============================================================
+   NOTIFICACIONES (toasts)
+   ============================================================ */
+.toast-host {
+  position: fixed; top: 18px; right: 18px; z-index: 9999;
+  display: flex; flex-direction: column; gap: 10px;
+  max-width: 340px;
+}
+.toast {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-left: 4px solid var(--brass);
+  border-radius: 12px; padding: 12px 14px;
+  box-shadow: var(--shadow); color: var(--ink);
+  opacity: 0; transform: translateX(40px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translateX(0); }
+.toast-asignacion { border-left-color: var(--sky); }
+.toast-validacion { border-left-color: var(--mint); }
+.toast-habitacion { border-left-color: var(--brass); }
+.toast-ico { font-size: 18px; line-height: 1.2; }
+.toast-body { flex: 1; }
+.toast-title { font-weight: 700; font-size: 13.5px; margin-bottom: 2px; }
+.toast-msg { font-size: 12.5px; color: var(--ink-dim); }
+.toast-x {
+  background: none; border: none; color: var(--ink-faint);
+  cursor: pointer; font-size: 13px; padding: 0; line-height: 1;
+}
+.toast-x:hover { color: var(--ink); }
+
+/* ============================================================
+   LOGIN: sacudida al fallar
+   ============================================================ */
+@keyframes hp-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+.login-card.shake { animation: hp-shake .4s ease; }
+.login-err { color: var(--rose); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+/* ============================================================
+   VISTA DE VALIDACIÓN RÁPIDA
+   ============================================================ */
+.val-list { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.val-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 12px; padding: 14px 16px;
+}
+.val-main { flex: 1; min-width: 0; }
+.val-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.val-id { font-weight: 700; color: var(--ink-dim); font-size: 13px; }
+.val-area {
+  font-size: 11.5px; color: var(--ink-faint);
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 2px 9px; border-radius: 20px;
+}
+.val-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.val-meta { font-size: 12.5px; color: var(--ink-dim); }
+.val-desc {
+  font-size: 12.5px; color: var(--ink-faint); margin-top: 6px;
+  padding-top: 6px; border-top: 1px dashed var(--line);
+}
+.val-actions { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+
+/* botones grandes de aceptar/rechazar */
+.ok-btn.big, .no-btn.big {
+  padding: 9px 18px; font-size: 13.5px; font-weight: 700;
+  min-width: 120px; margin-left: 0;
+}
+
+@media (max-width: 640px) {
+  .val-card { flex-direction: column; align-items: stretch; }
+  .val-actions { flex-direction: row; }
+  .ok-btn.big, .no-btn.big { flex: 1; }
+}
+
+/* ============================================================
+   PANEL DE COMENTARIOS (en el modal de tarea)
+   ============================================================ */
+.coment-box {
+  margin-top: 16px; padding: 12px;
+  border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line);
+}
+.coment-list {
+  max-height: 190px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 10px; padding-right: 4px;
+}
+.coment-item { display: flex; gap: 10px; align-items: flex-start; }
+.coment-av {
+  width: 28px; height: 28px; flex-shrink: 0;
+  border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(150deg, var(--brass), var(--brass-2));
+  color: #241803; font-size: 12px; font-weight: 700;
+}
+.coment-body {
+  flex: 1; min-width: 0;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 11px;
+}
+.coment-head {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 3px; font-size: 12.5px; color: var(--ink);
+}
+.coment-rol {
+  font-size: 10.5px; color: var(--ink-faint);
+  background: var(--bg-2); border: 1px solid var(--line);
+  padding: 1px 7px; border-radius: 20px; text-transform: capitalize;
+}
+.coment-fecha { font-size: 11px; color: var(--ink-faint); margin-left: auto; }
+.coment-txt { font-size: 13px; color: var(--ink-dim); word-wrap: break-word; white-space: pre-wrap; }
+
+.coment-form { display: flex; gap: 8px; align-items: flex-end; }
+.coment-form textarea {
+  flex: 1; background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 11px; font-size: 13px; font-family: inherit;
+  outline: none; resize: vertical; box-sizing: border-box;
+}
+.coment-form textarea:focus { border-color: var(--brass); }
+.coment-btn {
+  background: var(--brass); color: #241803; border: none;
+  border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700;
+  font-family: inherit; cursor: pointer; flex-shrink: 0; transition: filter .15s ease;
+}
+.coment-btn:hover { filter: brightness(1.06); }
+
+/* ============================================================
+   FORMULARIO DE TAREA: píldoras de prioridad/área, filtro de nivel,
+   selectores de asignación (tomado del diseño HotelOps).
+   ============================================================ */
+.prio-pick { display: flex; gap: 8px; }
+.pp {
+  flex: 1; background: var(--bg-2); border: 1px solid var(--line);
+  color: var(--ink-dim); padding: 10px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; transition: .13s; font-family: inherit;
+}
+.pp.on.pp-baja { background: rgba(95,208,168,.18); border-color: var(--mint); color: var(--mint); }
+.pp.on.pp-media { background: rgba(240,181,74,.18); border-color: var(--amber); color: var(--amber); }
+.pp.on.pp-alta { background: rgba(239,110,125,.18); border-color: var(--rose); color: var(--rose); }
+
+.area-pick { display: flex; gap: 8px; flex-wrap: wrap; }
+.ac {
+  background: var(--bg-2); border: 1px solid var(--line); color: var(--ink-dim);
+  padding: 8px 14px; border-radius: 30px; font-size: 12.5px; font-weight: 600;
+  transition: .13s; font-family: inherit;
+}
+.ac:hover { border-color: var(--brass); color: var(--ink); }
+.ac.on { background: var(--brass); border-color: var(--brass); color: #241803; }
+
+.nivel-filter { display: flex; align-items: center; gap: 10px; }
+.nivel-filter select {
+  flex: 1; background: var(--bg-2); border: 1px solid var(--line); color: var(--ink);
+  padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-family: inherit; outline: none;
+}
+.nivel-filter select:focus { border-color: var(--brass); }
+.nf-sep { color: var(--ink-faint); font-size: 12px; }
+.nf-hint { font-size: 11.5px; color: var(--ink-faint); margin-top: 6px; min-height: 14px; }
+.nf-error { color: var(--rose); }
+
+/* selectores de asignación (uno por persona) */
+.f-asig {
+  width: 100%; margin-bottom: 7px;
+  background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+  padding: 9px 12px; border-radius: 10px; font-size: 13px; font-family: inherit;
+  outline: none; color-scheme: dark;
+}
+.f-asig:focus { border-color: var(--brass); }
+.f-asig:disabled { opacity: .5; }
+.f-asig option { background: var(--panel); color: var(--ink); }
+
+/* ============================================================
+   MODAL DE HABITACIÓN (tickets por habitación desde el dashboard)
+   ============================================================ */
+.room-state-pick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.rs {
+  flex: 1; min-width: 90px; background: var(--bg-2); border: 1px solid var(--line);
+  color: var(--ink-dim); padding: 10px; border-radius: 10px; font-size: 13px;
+  font-weight: 600; transition: .13s; font-family: inherit;
+}
+.rs:hover { border-color: var(--ink-faint); color: var(--ink); }
+.rs.on.rs-free { background: rgba(95,208,168,.18); border-color: var(--mint); color: var(--mint); }
+.rs.on.rs-busy { background: rgba(98,167,245,.18); border-color: var(--sky); color: var(--sky); }
+.work-check {
+  display: flex; align-items: center; gap: 12px; background: var(--bg-2);
+  border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; margin: 12px 0 6px;
+}
+.work-check.on { border-color: var(--brass); background: rgba(231,177,90,.08); }
+.wc-box {
+  width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line);
+  display: grid; place-items: center; color: #241803; font-size: 13px; flex-shrink: 0;
+}
+.work-check.on .wc-box { background: var(--brass); border-color: var(--brass); }
+.work-check b { display: block; font-size: 13.5px; color: var(--ink); }
+.work-check small { display: block; font-size: 12px; color: var(--ink-dim); margin-top: 2px; }
+
+/* habitación clickeable en el mapa */
+.room.clickable { cursor: pointer; }
+.room.clickable:hover { border-color: var(--brass); }
+
+/* ============================================================
+   BLOQUEADOR DE CARGA (overlay mientras habla con el API)
+   ============================================================ */
+.load-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(6, 9, 16, .55); backdrop-filter: blur(2px);
+}
+.load-overlay.show { display: flex; }
+.load-card {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; padding: 26px 34px; box-shadow: var(--shadow);
+}
+.load-spin {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 3px solid var(--line); border-top-color: var(--brass);
+  animation: load-rot .8s linear infinite;
+}
+@keyframes load-rot { to { transform: rotate(360deg); } }
+.load-txt { font-size: 13.5px; color: var(--ink-dim); }
+
+/* ============================================================
+   FILA DE TAREA CLICKEABLE (abre detalle con comentarios)
+   ============================================================ */
+.t-click { cursor: pointer; }
+tr.t-row:hover .t-click { color: var(--brass); }
+.t-arrow { color: var(--ink-faint); font-size: 15px; margin-left: 3px; }
+
+/* detalle de tarea (modal) */
+.td-info {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 12px; padding: 14px 16px; margin-bottom: 6px;
+}
+.td-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 13.5px; }
+.td-k { color: var(--ink-dim); }
+.td-v { color: var(--ink); text-align: right; }
+.td-desc {
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+  font-size: 13px; color: var(--ink-dim); white-space: pre-wrap;
+}
+
+/* botón editar/guardar comentario propio */
+.coment-edit {
+  background: none; border: none; color: var(--ink-faint);
+  font-size: 11px; cursor: pointer; margin-left: 6px; text-decoration: underline;
+}
+.coment-edit:hover { color: var(--brass); }
+.coment-item.editing .coment-txt { display: none; }
+.coment-edit-box { display: none; gap: 6px; margin-top: 6px; }
+.coment-item.editing .coment-edit-box { display: flex; }
+.coment-edit-box textarea {
+  flex: 1; background: var(--bg-2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 9px; font-size: 12.5px; font-family: inherit; outline: none; resize: vertical;
+}
+.coment-edit-box textarea:focus { border-color: var(--brass); }
+.coment-edit-save {
+  background: var(--brass); color: #241803; border: none; border-radius: 8px;
+  padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+}
